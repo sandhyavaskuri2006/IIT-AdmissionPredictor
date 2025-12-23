@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body style="background:#020617;color:white;text-align:center;">
+
+<h2>{{ iit }} - {{ branch }}</h2>
+<h3>Admission Probability: {{ percentage }}%</h3>
+
+<canvas id="admissionChart" width="300" height="300"></canvas>
+
+<script>
+    const chance = {{ percentage }};
+    const noChance = 100 - chance;
+
+    new Chart(document.getElementById('admissionChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Admission Chance', 'No Chance'],
+            datasets: [{
+                data: [chance, noChance],
+                backgroundColor: ['#22c55e', '#ef4444']
+            }]
+        },
+        options: {
+            cutout: '65%',
+            plugins: {
+                legend: {
+                    labels: {
+                        color: 'white'
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+<br><br>
+<a href="/" style="color:#38bdf8;">Go Back</a>
+
+</body>
+</html>

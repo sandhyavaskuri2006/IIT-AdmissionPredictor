@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IIT Admission Predictor</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>IIT Admission Predictor</h2>
+
+    <form action="/predict" method="POST">
+
+        <input type="number" name="rank" placeholder="Enter JEE Rank" required>
+
+        <select name="category">
+            <option>General</option>
+            <option>OBC</option>
+            <option>SC</option>
+            <option>ST</option>
+        </select>
+
+        <select name="gender">
+            <option>Gender-Neutral</option>
+            <option>Female-Only</option>
+        </select>
+
+        <select name="iit">
+            <option>IIT Bombay</option>
+            <option>IIT Delhi</option>
+            <option>IIT Madras</option>
+            <option>IIT Kanpur</option>
+            <option>IIT Kharagpur</option>
+        </select>
+
+        <select name="branch">
+            <option>CSE</option>
+            <option>Electrical</option>
+            <option>Mechanical</option>
+            <option>Civil</option>
+            <option>Chemical</option>
+            <option>Mathematics</option>
+        </select>
+
+        <button type="submit">Predict</button>
+
+    </form>
+</div>
+
+</body>
+</html>
